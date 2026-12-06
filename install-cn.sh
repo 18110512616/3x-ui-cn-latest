@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
 # ============================================================
-#  3x-ui 官方安装脚本「中文汉化版」包装器
-#  - 默认拉取官方 3x-ui v3.11.0 的 install.sh
-#  - 只把交互提示、菜单、关键流程文案替换成中文
-#  - 核心逻辑（依赖安装、下载、校验、服务配置）完全不动
-#  - 汉化后先用 bash -n 做语法检查，通过后才执行
+#  3x-ui 中文安装脚本 · 入口（固定 v3.12.0）
+#
+#  下载优先级：
+#    1) 本仓库 Release 归档的固化汉化脚本 install-x-ui-cn.sh
+#       （面板包双源：本仓库镜像优先，官方 MHSanaei/3x-ui 回退）
+#    2) 兜底：现场拉取官方 install.sh，用内置词表汉化后执行
 #
 #  用法：
-#    bash install-cn.sh                 # 安装/升级官方 v3.11.0（中文提示）
-#    bash install-cn.sh -v latest       # 跟随官方最新版（master 分支脚本）
-#    bash install-cn.sh -v v3.11.0      # 指定版本
-#    CN_ONLY=1 bash install-cn.sh       # 只生成汉化脚本，不执行（输出路径见提示）
+#    bash install-cn.sh                 # 安装/升级 v3.12.0（中文提示）
+#    CN_ONLY=1 bash install-cn.sh       # 只产出汉化脚本，不执行
 #
-#  非交互安装（云端/脚本化）时直接透传官方环境变量：
+#  非交互安装透传官方环境变量：
 #    XUI_NONINTERACTIVE=1 XUI_PANEL_PORT=2053 XUI_DB_TYPE=sqlite bash install-cn.sh
 # ============================================================
 
@@ -24,21 +23,18 @@ yellow='\033[0;33m'
 blue='\033[0;34m'
 plain='\033[0m'
 
-XUI_VERSION="${XUI_VERSION:-v3.11.0}"
+XUI_VERSION="${XUI_VERSION:-v3.12.0}"
 CN_ONLY="${CN_ONLY:-0}"
+SELF_REPO="18110512616/3x-ui-cn-latest"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        -v | --version)
-            XUI_VERSION="${2:-}"
-            shift 2
-            ;;
         -h | --help)
-            sed -n '3,20p' "$0" | sed 's/^#\{1,\}\s*//'
+            sed -n '3,18p' "$0" | sed 's/^#\{1,\}\s*//'
             exit 0
             ;;
         *)
-            echo -e "${yellow}未知参数：$1（可用 -v/--version 指定版本）${plain}"
+            echo -e "${yellow}未知参数：$1${plain}"
             exit 1
             ;;
     esac
@@ -49,6 +45,39 @@ if [[ "${CN_ONLY}" != "1" && ${EUID} -ne 0 ]]; then
     exit 1
 fi
 
+TMP_PINNED="$(mktemp -t xui-pinned-XXXXXX.sh)"
+TMP_ORIG="$(mktemp -t xui-install-orig-XXXXXX.sh)"
+TMP_CN="$(mktemp -t xui-install-cn-XXXXXX.sh)"
+TMP_MAP="$(mktemp -t xui-cn-map-XXXXXX.txt)"
+cleanup() { rm -f "${TMP_PINNED}" "${TMP_ORIG}" "${TMP_CN}" "${TMP_MAP}"; }
+trap cleanup EXIT
+
+echo -e "${green}== 3x-ui 中文安装脚本 ==${plain}"
+echo -e "目标版本：${yellow}${XUI_VERSION}${plain}"
+
+# ---------- 1) 优先：本仓库 Release 固化脚本 ----------
+PINNED_URL="https://github.com/${SELF_REPO}/releases/download/${XUI_VERSION}/install-x-ui-cn.sh"
+if curl -fsSL --connect-timeout 20 "${PINNED_URL}" -o "${TMP_PINNED}" && [[ -s "${TMP_PINNED}" ]]; then
+    echo -e "${green}已从本仓库 Release 获取固化安装脚本${plain}"
+    if bash -n "${TMP_PINNED}"; then
+        if [[ "${CN_ONLY}" == "1" ]]; then
+            OUT="${XUI_CN_OUT:-./install-x-ui-cn.sh}"
+            cp "${TMP_PINNED}" "${OUT}"; chmod 755 "${OUT}"
+            echo -e "${green}已生成固化脚本：${OUT}${plain}"
+            exit 0
+        fi
+        echo -e "${green}开始安装（以下交互提示均为中文）...${plain}"
+        echo ""
+        bash "${TMP_PINNED}"
+        exit $?
+    else
+        echo -e "${yellow}固化脚本语法异常，回退官方现场汉化流程${plain}"
+    fi
+else
+    echo -e "${yellow}本仓库 Release 暂无固化脚本，回退官方现场汉化流程${plain}"
+fi
+
+# ---------- 2) 兜底：现场拉官方 install.sh 并汉化 ----------
 if [[ "${XUI_VERSION}" == "latest" || "${XUI_VERSION}" == "master" ]]; then
     SCRIPT_URL="https://raw.githubusercontent.com/mhsanaei/3x-ui/master/install.sh"
     VERSION_LABEL="最新版(master)"
@@ -57,16 +86,7 @@ else
     VERSION_LABEL="${XUI_VERSION}"
 fi
 
-TMP_ORIG="$(mktemp -t xui-install-orig-XXXXXX.sh)"
-TMP_CN="$(mktemp -t xui-install-cn-XXXXXX.sh)"
-TMP_MAP="$(mktemp -t xui-cn-map-XXXXXX.txt)"
-cleanup() { rm -f "${TMP_ORIG}" "${TMP_CN}" "${TMP_MAP}"; }
-trap cleanup EXIT
-
-echo -e "${green}== 3x-ui 中文安装脚本 ==${plain}"
-echo -e "目标版本：${yellow}${VERSION_LABEL}${plain}"
 echo -e "正在下载官方安装脚本..."
-
 if ! curl -fsSL --connect-timeout 20 "${SCRIPT_URL}" -o "${TMP_ORIG}" || [[ ! -s "${TMP_ORIG}" ]]; then
     echo -e "${red}下载官方安装脚本失败${plain}"
     echo -e "${yellow}请确认服务器能访问 GitHub（raw.githubusercontent.com），必要时给 curl 配置代理后重试。${plain}"
@@ -74,15 +94,9 @@ if ! curl -fsSL --connect-timeout 20 "${SCRIPT_URL}" -o "${TMP_ORIG}" || [[ ! -s
 fi
 
 echo -e "${green}下载完成，正在汉化交互提示...${plain}"
-
 content="$(cat "${TMP_ORIG}")"
-hit=0
-miss=0
-miss_list=""
+hit=0; miss=0; miss_list=""
 
-# 说明：$1 = 官方原文（必须逐字匹配），$2 = 中文替换
-#       TAB 分隔，可用 # 开头写注释行
-# 长句优先替换（按长度降序），避免短句先命中把长句拆成半中半英
 cat >"${TMP_MAP}" <<'MAP'
 Please run this script with root privilege	请使用 root 权限运行本脚本
 Failed to check the system OS, please contact the author!	无法检测操作系统版本，请联系脚本作者！
@@ -107,7 +121,7 @@ Input private key path (keywords: .key / privatekey): 	请输入私钥文件路�
 Bind the panel to 127.0.0.1 only? (recommended — forces SSH tunnel / reverse-proxy access) [y/N]: 	是否只让面板监听 127.0.0.1？（推荐——之后只能通过 SSH 隧道或反向代理访问）[y/N]：
 Choose [1]: 	请选择 [1]：
 Enter PostgreSQL DSN (postgres://user:pass@host:port/dbname?sslmode=disable): 	请输入 PostgreSQL 连接串 DSN（格式 postgres://用户:密码@主机:端口/库名?sslmode=disable）：
-Would you like to customize the Panel Port settings? (If not, a random port will be applied) [y/n]: 	是否自定义面板端口？（选 n 则自动生成随机端口）[y/n]：
+Would you like to customize the Panel Port settings? (If not, a random port will be applied) [y/N]: 	是否自定义面板端口？（选 n 则自动生成随机端口）[y/N]：
 Please set up the panel port: 	请设置面板端口：
 Choose SSL certificate setup method:	请选择 SSL 证书配置方式：
 Let's Encrypt for Domain (90-day validity, auto-renews)	Let's Encrypt 域名证书（有效期 90 天，自动续期）
@@ -259,25 +273,18 @@ Connect from this server:	在本机连接数据库：
 (as the postgres superuser)	（以 postgres 超级用户身份）
 The panel reads these credentials from	面板会从这个文件读取凭据：
 Save the password — it is not stored anywhere else in plain text.	请保存好密码——其他位置不会明文存储它。
-WebBasePath is missing or too short. Generating a new one...	访问路径缺失或过短，正在重新生成...
+WebBasePath is missing or set to root. Generating a new one...	访问路径缺失或被设为根路径，正在重新生成...
 New WebBasePath:	新的访问路径：
 Default credentials detected. Security update required...	检测到默认账号密码，正在强制更新安全设置...
 Generated new random login credentials:	已生成新的随机登录凭据：
 Username, Password, and WebBasePath are properly set.	用户名、密码、访问路径均已正确设置。
 SSL certificate already configured. No action needed.	SSL 证书已配置，无需操作。
-skipping Fail2ban auto-setup.	已跳过 Fail2ban 自动配置。
-x-ui CLI not found; skipping Fail2ban auto-setup.	未找到 x-ui 命令，跳过 Fail2ban 自动配置。
-Setting up Fail2ban for the IP Limit feature...	正在为「IP 限制」功能配置 Fail2ban...
-Fail2ban setup complete.	Fail2ban 配置完成。
 Note: systemd 	提示：systemd 
 Not applied, needs a newer systemd:	以下加固项未生效，需要更新的 systemd：
-Warning: could not refresh	警告：无法刷新
 No checksum published for this release, skipping verification	该版本未发布校验值，跳过校验
 Checksum mismatch for	校验值不匹配
 Checksum verified:	校验值校验通过：
 Install a release that ships it, or 'dev' for the rolling build. Your existing installation has not been touched.	请改用包含该文件的正式版本（或用 dev 安装滚动构建版）。你现有的安装未被改动。
-Failed to fetch x-ui version, it may be due to GitHub API restrictions, please try it later	获取 3x-ui 版本信息失败，可能是 GitHub API 受限，请稍后重试
-Got x-ui latest version:	获取到的 3x-ui 最新版本：
 Downloading x-ui failed, please be sure that your server can access GitHub 	下载 3x-ui 失败，请确认服务器能访问 GitHub 
 Downloaded x-ui release archive is empty	下载的 3x-ui 安装包为空
 Installing the rolling dev build (tag: dev-latest). This is a per-commit pre-release, not a stable version.	正在安装滚动 dev 构建（tag: dev-latest）。这是逐提交的预发布版本，不是稳定版。
@@ -310,12 +317,25 @@ Port ${WebPort} is in use.	端口 ${WebPort} 已被占用。
 , checking it...	，正在检查...
 ${blue}Note:${plain}	${blue}提示：${plain}
 and let it terminate TLS.	并让它负责 TLS 终结。
-This x-ui.sh predates 'x-ui setup-fail2ban';	当前 x-ui.sh 不支持 'x-ui setup-fail2ban'；
-ignores part of the hardening in x-ui.service; the panel still starts.	不支持 x-ui.service 中的部分加固项；面板仍能正常启动。
 : expected ${expected:-<none>}, got ${actual}	：期望 ${expected:-<none>}，实际为 ${actual}
 , beginning the installation...	，开始安装...
 Fatal error:	致命错误：
 -- the previous installation has already been removed, so the panel will not start until this is fixed; try running the installer again	-- 旧版本已被移除，若不修复面板将无法启动；请重新运行安装脚本
+Found incomplete acme.sh state for ${domain} (no valid certificate files); cleaning it up and re-issuing.	检测到 ${domain} 存在不完整的 acme.sh 状态（无有效证书文件），正在清理后重新申请。
+If XUI_DB_FOLDER or XUI_LOG_FOLDER points outside /etc/x-ui and /var/log/x-ui, the panel may not be able to write to it under ProtectSystem=full.	若 XUI_DB_FOLDER 或 XUI_LOG_FOLDER 指向 /etc/x-ui、/var/log/x-ui 之外，在 ProtectSystem=full 下面板可能无法写入。
+PostgreSQL ${PG_TARGET_MAJOR} is not available for this system; installing the distribution's PostgreSQL instead.	本系统无 PostgreSQL ${PG_TARGET_MAJOR}，改用系统源自带的 PostgreSQL 安装。
+The panel cannot write to them under the unit's sandbox.	面板在服务单元沙箱下无法写入这些目录。
+The panel's folders stay writable through ReadWriteDirectories=, the alias this script installs.	面板目录通过本脚本安装的 ReadWriteDirectories= 别名保持可写。
+The rest of the hardening is in force. Upgrade systemd to apply the above.	其余加固项仍然生效；升级 systemd 后可应用上述项目。
+Unable to read webBasePath; leaving existing settings unchanged.	无法读取 webBasePath，保留原有设置不变。
+Warning: could not update pg_hba.conf; PostgreSQL may reject the panel's TCP login (ident auth).	警告：无法更新 pg_hba.conf；PostgreSQL 可能拒绝面板的 TCP 登录（ident 认证）。
+XUI_SSL_MODE=domain requires a valid XUI_DOMAIN (got: '${XUI_DOMAIN:-}').	XUI_SSL_MODE=domain 需要有效的 XUI_DOMAIN（当前值：'${XUI_DOMAIN:-}'）。
+⚠ Could not install pg_dump/pg_restore. In-panel database backup/restore will be unavailable until you install the postgresql-client package.	⚠ 无法安装 pg_dump/pg_restore；在安装 postgresql-client 包之前，面板内数据库备份/恢复将不可用。
+This release does not support the persistent IP Limit setup policy. Skipping automatic setup.	当前版本不支持持久化的 IP 限制策略，已跳过自动配置。
+Fail2ban setup did not finish. Use the IP Limit menu to check its configuration.	Fail2ban 配置未完成，可在「IP 限制」菜单检查其配置。
+Warning: could not refresh ${xui_service}/x-ui.service.d/10-xui-sandbox.conf.	警告：无法刷新 ${xui_service}/x-ui.service.d/10-xui-sandbox.conf。
+Warning: these folders contain whitespace and were left out of	警告：以下目录名含空格，已被排除在
+10-xui-sandbox.conf: $whitespace_paths	10-xui-sandbox.conf：$whitespace_paths
 MAP
 
 # 按长度降序应用替换：长句先处理，避免短句先命中把长句拆坏
@@ -350,13 +370,11 @@ echo -e "${green}语法检查通过${plain}"
 
 if [[ "${CN_ONLY}" == "1" ]]; then
     OUT="${XUI_CN_OUT:-./install-cn-localized.sh}"
-    cp "${TMP_CN}" "${OUT}"
-    chmod 755 "${OUT}"
+    cp "${TMP_CN}" "${OUT}"; chmod 755 "${OUT}"
     echo -e "${green}已生成汉化脚本：${OUT}${plain}"
     exit 0
 fi
 
 echo -e "${green}开始安装（以下交互提示均为中文）...${plain}"
 echo ""
-
 bash "${TMP_CN}"
