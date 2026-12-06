@@ -1,9 +1,9 @@
 #!/bin/bash
 # ============================================================
 #  3x-ui v3.12.0 中文固化安装脚本（由 build/localize.py 生成）
-#  - 面板包优先从本仓库 Release 镜像下载，失败回退官方 MHSanaei/3x-ui
+#  - 全部资源（面板包 / 校验文件 / x-ui.sh / x-ui.rc / 服务文件）仅从
+#    本仓库 Release 获取，不回退官方 MHSanaei/3x-ui
 #  - 交互提示已汉化；依赖安装、服务写入等核心逻辑保持官方原样
-#  - x-ui.sh / x-ui.rc / systemd unit 仍从官方 raw 拉取（与二进制同版本）
 # ============================================================
 
 red='\033[0;31m'
@@ -12,24 +12,23 @@ blue='\033[0;34m'
 yellow='\033[0;33m'
 plain='\033[0m'
 
-# ===== 本仓库镜像兜底（固定 v3.12.0）=====
+# ===== 全部资源仅从本仓库 Release 获取（固定 v3.12.0）=====
 XUI_FIXED_VERSION="v3.12.0"
 MIRROR_BASE="https://github.com/18110512616/3x-ui-cn-latest/releases/download/${XUI_FIXED_VERSION}"
-UPSTREAM_BASE="https://github.com/MHSanaei/3x-ui/releases/download"
 
-# 双源下载：先本仓库镜像，失败回退官方源
-# $1=资产文件名  $2=输出路径  $3=官方 tag
+# 从本仓库 Release 下载资产；失败直接退出，不回退官方源
+# $1=资产文件名  $2=输出路径  $3=保留占位（兼容旧调用，忽略）
 download_release_asset() {
-    local asset="$1" out="$2" tag="$3"
-    if curl -fLR --retry 2 --retry-delay 2 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o "${out}" "${MIRROR_BASE}/${asset}"; then
-        if [[ -s "${out}" ]]; then
-            echo -e "${green}已从本仓库镜像下载：${asset}${plain}"
-            return 0
-        fi
+    local asset="$1" out="$2"
+    curl -fLR --retry 3 --retry-delay 2 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o "${out}" "${MIRROR_BASE}/${asset}" || {
+        echo -e "${red}从本仓库 Release 下载失败：${asset}${plain}"
+        exit 1
+    }
+    if [[ ! -s "${out}" ]]; then
+        echo -e "${red}下载的 ${asset} 为空${plain}"
+        exit 1
     fi
-    rm -f "${out}"
-    echo -e "${yellow}镜像不可用，回退官方源：${asset}${plain}"
-    curl -fLR --retry 5 --retry-delay 3 --connect-timeout 15 --speed-limit 1 --speed-time 300 -o "${out}" "${UPSTREAM_BASE}/${tag}/${asset}"
+    echo -e "${green}已从本仓库下载：${asset}${plain}"
 }
 
 xui_folder="${XUI_MAIN_FOLDER:=/usr/local/x-ui}"
@@ -1718,20 +1717,6 @@ _install_xui_service_unit() {
     return 0
 }
 
-# resolve_latest_tag prints the latest stable release tag. It prefers the web
-# releases/latest redirect, which is not subject to the unauthenticated API's
-# 60 req/h-per-IP limit that trips shared CI/CGNAT addresses (the install then
-# fails with "Failed to fetch x-ui version"), and falls back to the API.
-resolve_latest_tag() {
-    local url tag
-    url=$(curl -sSLI -o /dev/null -w '%{url_effective}' --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://github.com/MHSanaei/3x-ui/releases/latest" 2>/dev/null)
-    tag=${url##*/tag/}
-    if [[ "$tag" != "$url" && -n "$tag" && "$tag" != "latest" ]]; then
-        echo "$tag"
-        return 0
-    fi
-    curl -Ls --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://api.github.com/repos/MHSanaei/3x-ui/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/'
-}
 
 # Releases publish <asset>.sha256 next to each archive. A mismatch or a failed
 # sidecar download aborts the install; only a 404 (releases predating the
@@ -1739,12 +1724,7 @@ resolve_latest_tag() {
 verify_release_checksum() {
     local asset="$1" file="$2" tag="$3" sums="$2.sha256" code expected actual
     rm -f "${sums}"
-    # 先从本仓库镜像取校验值，失败回退官方源
-    code=$(curl -sL --retry 2 --connect-timeout 15 --max-time 60 -o "${sums}" -w '%{http_code}' "${MIRROR_BASE}/${asset}.sha256")
-    if [[ "${code}" != "200" || ! -s "${sums}" ]]; then
-        rm -f "${sums}"
-        code=$(curl -sL --retry 3 --retry-delay 3 --connect-timeout 15 --max-time 60 -o "${sums}" -w '%{http_code}' "${UPSTREAM_BASE}/${tag}/${asset}.sha256")
-    fi
+    code=$(curl -sL --retry 3 --connect-timeout 15 --max-time 60 -o "${sums}" -w '%{http_code}' "${MIRROR_BASE}/${asset}.sha256")
     if [[ "${code}" == "404" ]]; then
         rm -f "${sums}"
         echo -e "${yellow}该版本未发布校验值，跳过校验${plain}"
@@ -1774,7 +1754,7 @@ require_repo_files() {
     shift
     [[ "${ref}" == "main" ]] && return 0
     for name in "$@"; do
-        status=$(curl -sIL --retry 3 --connect-timeout 15 -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/MHSanaei/3x-ui/${ref}/${name}")
+        status=$(curl -sIL --retry 3 --connect-timeout 15 -o /dev/null -w '%{http_code}' "${MIRROR_BASE}/${name}")
         if [[ "${status}" != "200" ]]; then
             echo -e "${red}${name} is not available for ${ref} (HTTP ${status})${plain}"
             echo -e "${red}请改用包含该文件的正式版本（或用 dev 安装滚动构建版）。你现有的安装未被改动。${plain}"
@@ -1852,7 +1832,7 @@ install_x-ui() {
     require_repo_files "${script_ref}" "${required_files[@]}"
     local xui_script_temp="/usr/bin/x-ui-temp.$$"
     rm -f "${xui_script_temp}"
-    curl -fLRo "${xui_script_temp}" "https://raw.githubusercontent.com/MHSanaei/3x-ui/${script_ref}/x-ui.sh"
+    curl -fLRo "${xui_script_temp}" "${MIRROR_BASE}/x-ui.sh"
     if [[ $? -ne 0 ]]; then
         rm -f "${xui_script_temp}"
         echo -e "${red}下载 x-ui.sh 失败${plain}"
@@ -2008,7 +1988,7 @@ install_x-ui() {
     if [[ $release == "alpine" ]]; then
         xui_rc_temp="/etc/init.d/x-ui.tmp.$$"
         rm -f "${xui_rc_temp}"
-        curl -fLRo "${xui_rc_temp}" "https://raw.githubusercontent.com/MHSanaei/3x-ui/${script_ref}/x-ui.rc"
+        curl -fLRo "${xui_rc_temp}" "${MIRROR_BASE}/x-ui.rc"
         if [[ $? -ne 0 ]]; then
             rm -f "${xui_rc_temp}"
             echo -e "${red}下载 x-ui.rc 失败${plain}"
@@ -2073,13 +2053,13 @@ install_x-ui() {
             echo -e "${yellow}安装包中未找到服务文件，正从 GitHub 下载...${plain}"
             case "${release}" in
                 ubuntu | debian | armbian)
-                    service_unit_url="https://raw.githubusercontent.com/MHSanaei/3x-ui/${script_ref}/x-ui.service.debian"
+                    service_unit_url="${MIRROR_BASE}/x-ui.service.debian"
                     ;;
                 arch | manjaro | parch)
-                    service_unit_url="https://raw.githubusercontent.com/MHSanaei/3x-ui/${script_ref}/x-ui.service.arch"
+                    service_unit_url="${MIRROR_BASE}/x-ui.service.arch"
                     ;;
                 *)
-                    service_unit_url="https://raw.githubusercontent.com/MHSanaei/3x-ui/${script_ref}/x-ui.service.rhel"
+                    service_unit_url="${MIRROR_BASE}/x-ui.service.rhel"
                     ;;
             esac
 

@@ -8,17 +8,19 @@
 bash <(curl -fsSL https://raw.githubusercontent.com/18110512616/3x-ui-cn-latest/main/install-cn.sh)
 ```
 
-## 下载来源（双源兜底）
+## 下载来源（仅本仓库 Release）
 
-面板二进制包优先从**本仓库 Release 镜像**下载；镜像不可用（404 / 网络失败）时自动回退官方 `MHSanaei/3x-ui`。校验文件同样双源获取。
+**全部资源只从本仓库 Release 获取，不回退官方 `MHSanaei/3x-ui`。** 安装过程中需要的面板二进制包、校验文件、`x-ui.sh`、`x-ui.rc`、systemd/OpenRC 服务文件，均从本仓库对应版本的 Release 下载；任一资源取不到即中止安装。
 
 | 类别 | 来源 |
 |---|---|
-| 面板二进制包（amd64 / arm64） | 本仓库 Release 优先，官方回退 |
-| 其他架构（386 / armv5 / armv6 / armv7 / s390x） | 官方 Release（本仓库未归档） |
-| `x-ui.sh` / `x-ui.rc` / systemd unit 服务文件 | 官方 raw 仓库（与二进制同版本） |
+| 面板二进制包（已归档 amd64 / arm64） | 本仓库 Release |
+| 校验文件 `.sha256` | 本仓库 Release |
+| `x-ui.sh` / `x-ui.rc` / 各系统 service 服务文件 | 本仓库 Release |
 
-> 已归档到本仓库 Release 的面板包：`x-ui-linux-amd64.tar.gz`、`x-ui-linux-arm64.tar.gz` 及对应 `.sha256`，均经官方 sha256 校验一致。
+> 已归档到本仓库 Release 的资产：`install-x-ui-cn.sh`、`x-ui-linux-amd64.tar.gz`、`x-ui-linux-arm64.tar.gz` 及对应 `.sha256`，另含 `x-ui.sh`、`x-ui.rc`、`x-ui.service.debian`、`x-ui.service.arch`、`x-ui.service.rhel`。面板包均经官方 sha256 校验一致。
+>
+> 注意：本仓库**仅归档 amd64 / arm64** 面板包；其他架构（386 / armv5 / armv6 / armv7 / s390x）未归档，且不会回退官方，此类架构无法通过本脚本安装。
 
 ## 其他用法
 
@@ -34,11 +36,11 @@ XUI_NONINTERACTIVE=1 XUI_PANEL_PORT=2053 XUI_DB_TYPE=sqlite bash install-cn.sh
 
 | 文件 | 说明 |
 |---|---|
-| `install-cn.sh` | 入口脚本：先取本仓库 Release 固化脚本，失败回退现场拉官方脚本汉化 |
-| `install-x-ui-cn.sh` | 固化安装脚本（由生成器产出，已汉化 + 双源下载） |
-| `build/localize.py` | 生成器：读官方 `install.sh` + 词表，注入双源逻辑，产出 `install-x-ui-cn.sh` |
+| `install-cn.sh` | 入口脚本：从本仓库 Release 取固化脚本并执行；取不到即报错退出 |
+| `install-x-ui-cn.sh` | 固化安装脚本（由生成器产出，已汉化；全部资源单走本仓库 Release） |
+| `build/localize.py` | 生成器：读官方 `install.sh` + 词表，注入单源下载逻辑，产出 `install-x-ui-cn.sh` |
 | `build/cn-map.tsv` | 汉化词表（TAB 分隔，旧文 → 中文；按长度降序替换） |
-| `build/entry-template.sh` | 入口脚本模板，词表注入后生成 `install-cn.sh` |
+| `build/entry-template.sh` | 入口脚本模板 |
 
 ## 版本说明
 
