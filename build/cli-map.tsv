@@ -1,0 +1,444 @@
+# x-ui.sh 命令行菜单专属汉化词表
+# 格式：官方原文 <TAB> 中文译文；# 开头为注释
+# 通用提示（SSL/IP/数据库/端口等）已在 cn-map.tsv，此处只收录 CLI 专属条目。
+Panel state: ${green}Running${plain}	面板状态：${green}运行中${plain}
+Panel state: ${yellow}Not Running${plain}	面板状态：${yellow}未运行${plain}
+Panel state: ${red}Not Installed${plain}	面板状态：${red}未安装${plain}
+Start automatically: ${green}Managed by Docker${plain}	开机自启：${green}由 Docker 管理${plain}
+Start automatically: ${green}Yes${plain}	开机自启：${green}是${plain}
+Start automatically: ${red}No${plain}	开机自启：${red}否${plain}
+xray state: ${green}Running${plain}	xray 状态：${green}运行中${plain}
+xray state: ${red}Not Running${plain}	xray 状态：${red}未运行${plain}
+mtproto inbound ${id} (${bind}): ${green}Running${plain}	mtproto 入站 ${id}（${bind}）：${green}运行中${plain}
+mtproto inbound ${id} (${bind}): ${red}Not Running${plain}	mtproto 入站 ${id}（${bind}）：${red}未运行${plain}
+Cancelled.	已取消。
+Operation canceled.	操作已取消。
+Are you sure you want to uninstall the panel? xray will also uninstalled!	确定要卸载面板吗？xray 也会一并卸载！
+Are you sure to reset the username and password of the panel?	确定要重置面板的用户名和密码吗？
+This function will update all x-ui components to the latest version, and the data will not be lost. Do you want to continue?	此操作会把所有 x-ui 组件更新到最新版，数据不会丢失。是否继续？
+This will update x-ui to the latest DEV commit (the rolling 'dev-latest' build, not a stable release). Your data is preserved. Continue?	将把 x-ui 更新到最新开发提交（滚动 dev-latest 构建，非稳定版）。数据会保留。是否继续？
+This function will update the menu to the latest changes.	此操作会把菜单更新到最新版本。
+Panel version cannot be empty. Exiting.	面板版本不能为空，退出。
+Uninstalled Successfully.\n	卸载成功。\n
+All Logs cleared.	全部日志已清空。
+All panel settings have been reset to default.	面板所有设置已重置为默认。
+Two factor authentication has been disabled.	两步验证已关闭。
+Failed to update the menu.	更新菜单失败。
+Update successful. The panel has automatically restarted.	更新成功，面板已自动重启。
+Invalid choice. Please enter 1 or 2.	选择无效，请输入 1 或 2。
+Error: Invalid input. Please enter a comma-separated list of ports or a range of ports (e.g. 80,443,2053 or 400-500).	错误：输入无效，请输入逗号分隔的端口列表或端口范围（如 80,443,2053 或 400-500）。
+Error: Invalid input. Please enter a comma-separated list of rule numbers.	错误：输入无效，请输入逗号分隔的规则编号列表。
+Invalid IP address format! Please try again.	IP 地址格式无效，请重试。
+Invalid option. Please select a valid number.	无效选项，请输入有效数字。
+${red}${NUM} is not a number! Please, try again.${plain}	${red}${NUM} 不是数字，请重试。${plain}
+Panel login username has been reset to: ${green} ${config_account} ${plain}	面板登录用户名已重置为：${green} ${config_account} ${plain}
+Panel login password has been reset to: ${green} ${config_password} ${plain}	面板登录密码已重置为：${green} ${config_password} ${plain}
+Your Web Base Path will be: ${green}${config_webBasePath}${plain}	你的访问路径将设为：${green}${config_webBasePath}${plain}
+The port is set, Please restart the panel now, and use the new port ${green}${port}${plain} to access web panel	端口已设置，请重启面板后使用新端口 ${green}${port}${plain} 访问面板
+Please enter your selection [0-28]:	请输入选项 [0-28]：
+Enter the panel version (like 2.4.0):	输入面板版本号（如 2.4.0）：
+${green} Please use the new login username and password to access the X-UI panel. Also remember them! ${plain}	请使用新的登录用户名和密码访问 X-UI 面板，并妥善记住！
+${green}${name} are already up to date, restart is not needed.${plain}	${green}${name} 已是最新，无需重启。${plain}
+${green}${name} have been updated successfully!${plain}	${green}${name} 更新成功！${plain}
+${green}BBR is already enabled!${plain}	${green}BBR 已处于开启状态！${plain}
+${green}Fail2ban installed successfully!${plain}\n	${green}Fail2ban 安装成功！${plain}\n
+${green}Fail2ban is not installed. Installing now...!${plain}\n	${green}Fail2ban 未安装，正在安装……！${plain}\n
+${green}IP Limit installed and configured successfully!${plain}\n	${green}IP 限制已安装并配置成功！${plain}\n
+${green}\t1.${plain} ${green}Install${plain} PostgreSQL (server + client + xui db)	${green}\t1.${plain} 安装 PostgreSQL（服务器 + 客户端 + 面板数据库）
+${green}\t1.${plain} Loyalsoldier (geoip.dat, geosite.dat)	${green}\t1.${plain} Loyalsoldier（geoip.dat, geosite.dat）
+${green}\t2.${plain} Migrate SQLite ${green}->${plain} PostgreSQL	${green}\t2.${plain} 从 SQLite 迁移到 PostgreSQL
+${green}\t2.${plain} Port List [numbered]	${green}\t2.${plain} 端口列表（编号）
+${green}\t2.${plain} Revoke & Remove	${green}\t2.${plain} 吊销并删除
+${green}\t2.${plain} chocolate4u (geoip_IR.dat, geosite_IR.dat)	${green}\t2.${plain} chocolate4u（geoip_IR.dat, geosite_IR.dat）
+${green}\t3.${plain} Status (clusters & port 5432)	${green}\t3.${plain} 状态（集群与 5432 端口）
+${green}\t3.${plain} runetfreedom (geoip_RU.dat, geosite_RU.dat)	${green}\t3.${plain} runetfreedom（geoip_RU.dat, geosite_RU.dat）
+${green}\t6.${plain} Get SSL for IP Address (6-day cert, auto-renews)	${green}\t6.${plain} 为 IP 地址申请 SSL 证书（6 天有效，自动续期）
+${red}Fail2ban service is not running!${plain}\n	${red}Fail2ban 服务未运行！${plain}\n
+${red}update_geofiles: unknown dataset '${1}'${plain}	${red}update_geofiles：未知数据集 '${1}'${plain}
+${red}⚠ WARNING: No SSL certificate configured!${plain}	${red}⚠ 警告：未配置 SSL 证书！${plain}
+${yellow}Could not enable the EPEL repository; fail2ban is only available from EPEL on this distro.${plain}	${yellow}无法启用 EPEL 源；该发行版的 fail2ban 仅能从 EPEL 安装。${plain}
+${yellow}For security, please configure SSL certificate using main menu option 20 (SSL Certificate Management)${plain}	${yellow}出于安全考虑，请通过主菜单第 20 项（SSL 证书管理）配置 SSL 证书。${plain}
+${yellow}Let's Encrypt SSL Certificate for IP Address${plain}	${yellow}Let's Encrypt IP 地址 SSL 证书${plain}
+${yellow}This copies your current SQLite data into a PostgreSQL database,${plain}	${yellow}这会把当前 SQLite 数据复制到 PostgreSQL 数据库，${plain}
+${yellow}You can get a Let's Encrypt certificate for your IP address (valid ~6 days, auto-renews).${plain}	${yellow}你可以为 IP 地址申请 Let's Encrypt 证书（约 6 天有效，自动续期）。${plain}
+Are you using a Cloudflare API Token or Global API Key? (t/g) [Default t]: 	你使用的是 Cloudflare API Token 还是 Global API Key？(t/g) [默认 t]：
+Do you want to disable currently configured two-factor authentication? (y/n): 	要关闭当前已配置的两步验证吗？(y/n)：
+Enter the ports you want to delete (e.g. 80,443,2053 or range 400-500): 	输入要删除的端口（如 80,443,2053 或范围 400-500）：
+Enter the ports you want to open (e.g. 80,443,2053 or range 400-500): 	输入要开放的端口（如 80,443,2053 或范围 400-500）：
+Enter the rule numbers you want to delete (1, 2, etc.): 	输入要删除的规则编号（1, 2 等）：
+Generate SSL certificate for IP now? [y/N]: 	现在为 IP 生成 SSL 证书吗？[y/N]：
+If you need to install this panel again, you can use below command:	如需重新安装本面板，可使用以下命令：
+Input file [${default_db}]: 	输入文件 [${default_db}]：
+Please enter new Ban Duration in Minutes [default 30]: 	请输入新的封禁时长（分钟）[默认 30]：
+Please enter your reloadcmd (example: systemctl reload nginx ; x-ui restart): 	请输入 reloadcmd（示例：systemctl reload nginx ; x-ui restart）：
+Please set the login password [default is a random password]: 	请设置登录密码 [默认随机密码]：
+Please set the login username [default is a random username]: 	请设置登录用户名 [默认随机用户名]：
+This will obtain a certificate for your server's IP using the shortlived profile.	将使用短有效期模式为服务器 IP 申请证书。
+\n${red}Warning: No Cert and Key found! The panel is not secure.${plain}	\n${red}警告：未找到证书和私钥！面板不安全。${plain}
+\nAfter connecting, access the panel at:	\n连接后，通过以下地址访问面板：
+this machine, including any used by other applications. This cannot be undone.	本机上的所有数据库（包括其他应用使用的）都会被清除，此操作不可撤销。
+${green}1.${plain} Set listen IP	${green}1.${plain} 设置监听 IP
+${green}2.${plain} Clear listen IP	${green}2.${plain} 清除监听 IP
+${green}3X-IPL ban log entries:${plain}	${green}3X-IPL 封禁日志条目：${plain}
+${green}All users Unbanned successfully.${plain}	${green}已解封所有用户。${plain}
+${green}IP Address ${ban_ip} has been banned successfully.${plain}	${green}IP 地址 ${ban_ip} 已成功封禁。${plain}
+${green}IP Address ${unban_ip} has been unbanned successfully.${plain}	${green}IP 地址 ${unban_ip} 已成功解封。${plain}
+${green}Listen IP has been cleared.${plain}	${green}监听 IP 已清除。${plain}
+${green}Current listen IP is already set to ${config_listenIP}.${plain}	${green}当前监听 IP 已是 ${config_listenIP}。${plain}
+${green}listen IP has been set to ${config_listenIP}.${plain}	${green}监听 IP 已设为 ${config_listenIP}。${plain}
+${green}Recent system ban activities from fail2ban.log:${plain}	${green}fail2ban.log 中最近的系统封禁记录：${plain}
+${red}Ban log file not found at: ${iplimit_banned_log_path}${plain}	${red}未找到封禁日志文件：${iplimit_banned_log_path}${plain}
+${yellow}No ban entries found	${yellow}未找到封禁条目
+${yellow}No recent system ban activities found	${yellow}未找到最近的系统封禁记录
+${yellow}Unable to get jail status	${yellow}无法获取 jail 状态
+${green}Ip Limit jail files created with a bantime of ${bantime} minutes.${plain}	${green}IP 限制 jail 文件已创建，封禁时长 ${bantime} 分钟。${plain}
+${green}IP Limit removed. Future updates will respect this choice.${plain}	${green}IP 限制已移除，后续更新将保留此选择。${plain}
+Keeping Fail2ban because other jails are present or its configuration could not be verified.	保留 Fail2ban，因为存在其他 jail 或其配置无法核验。
+${red}Fail2ban installation failed.${plain}\n	${red}Fail2ban 安装失败。${plain}\n
+${yellow}Fail2ban is already installed.${plain}\n	${yellow}Fail2ban 已安装。${plain}\n
+${green}Checking ban logs...${plain}\n	${green}正在查看封禁日志……${plain}\n
+${green}Configuring IP Limit...${plain}\n	${green}正在配置 IP 限制……${plain}\n
+${red}Unsupported distro for automatic PostgreSQL install: ${release}${plain}	${red}不支持自动安装 PostgreSQL 的发行版：${release}${plain}
+${red}Nothing is listening on port 5432 - the database is not running.${plain}	${red}5432 端口无监听——数据库未运行。${plain}
+${green}PostgreSQL is listening on port 5432:${plain}	${green}PostgreSQL 正在监听 5432 端口：${plain}
+Failed to check the system OS, please contact the author!	系统检测失败，请联系作者！
+The OS release is: $release	系统发行版：$release
+Press enter to return to the main menu: 	按回车返回主菜单：
+Update is complete, Panel has automatically restarted 	更新完成，面板已自动重启
+Dev update is complete, Panel has automatically restarted 	开发通道更新完成，面板已自动重启
+Updating Menu	正在更新菜单
+Downloading and installing panel version $tag_version...	正在下载并安装面板版本 $tag_version...
+Uninstalled Successfully.	卸载成功。
+${yellow}Resetting Web Base Path${plain}	${yellow}正在重置访问路径（Web Base Path）${plain}
+${yellow}Operation canceled.${plain}	${yellow}操作已取消。${plain}
+Choose Web Base Path configuration:	请选择访问路径配置方式：
+1. Generate a random Web Base Path	1. 生成随机访问路径
+2. Set a custom Web Base Path	2. 自定义访问路径
+0. Cancel	0. 取消
+Failed to generate a random Web Base Path.	生成随机访问路径失败。
+Invalid Web Base Path. Use letters, digits, hyphens or underscores in nonempty segments separated by single slashes.	访问路径无效：仅可使用字母、数字、连字符或下划线，各段以单个斜杠分隔且非空。
+Failed to read the current Web Base Path; no settings changed.	读取当前访问路径失败，未更改任何设置。
+No change is necessary; this Web Base Path is already configured.	无需更改，该访问路径已配置完成。
+Failed to update the Web Base Path; the panel was not restarted.	更新访问路径失败，面板未重启。
+Could not verify the saved Web Base Path; the panel was not restarted.	无法校验已保存的访问路径，面板未重启。
+Web Base Path updated successfully.	访问路径更新成功。
+${green}Please use ${config_webBasePath} to access the panel.${plain}	${green}请通过 ${config_webBasePath} 访问面板。${plain}
+get current settings error, please check logs	获取当前设置出错，请查看日志
+${yellow}Could not auto-detect server IP from any provider.${plain}	${yellow}无法通过外部服务自动检测服务器 IP。${plain}
+Please enter your server's public IPv4 address: 	请输入服务器公网 IPv4 地址：
+${red}Invalid IPv4 address. Please try again.${plain}	${red}IPv4 地址无效，请重试。${plain}
+IP certificate setup failed.	IP 证书配置失败。
+${yellow}You can try again via main menu option 20 (SSL Certificate Management).${plain}	${yellow}可通过主菜单第 20 项（SSL 证书管理）重试。${plain}
+${yellow}For security, please configure SSL certificate using main menu option 20 (SSL Certificate Management)	${yellow}为安全起见，请通过主菜单第 20 项（SSL 证书管理）配置 SSL 证书
+Enter port number[1-65535]: 	请输入端口号[1-65535]：
+The port was not changed.	端口未更改。
+Panel is running, No need to start again, If you need to restart, please select restart	面板正在运行，无需再次启动；如需重启，请选择重启
+Panel process is not running inside this container.	容器内面板进程未运行。
+In Docker the panel is the container's main process. Restart the container to bring it back up:	Docker 中面板是容器主进程。请重启容器以恢复：
+x-ui Started Successfully	x-ui 启动成功
+panel Failed to start, Probably because it takes longer than two seconds to start, Please check the log information later	面板启动失败：启动耗时可能超过两秒，稍后请查看日志
+Panel stopped, No need to stop again!	面板已停止，无需再次停止！
+In Docker the panel runs as the container's main process.	Docker 中面板以容器主进程方式运行。
+To stop it, stop the container from the host:	如需停止，请在宿主机上停止容器：
+x-ui and xray stopped successfully	x-ui 与 xray 已成功停止
+Panel stop failed, Probably because the stop time exceeds two seconds, Please check the log information later	停止面板失败：停止耗时可能超过两秒，稍后请查看日志
+Restart signal sent to the panel and xray-core.	已向面板和 xray-core 发送重启信号。
+Could not find the running panel process to signal.	未找到正在运行的面板进程，无法发送信号。
+x-ui and xray Restarted successfully	x-ui 与 xray 已成功重启
+Panel restart failed, Please check the log information later	面板重启失败，请稍后查看日志
+Panel restart failed, Probably because it takes longer than two seconds to start, Please check the log information later	面板重启失败：启动耗时可能超过两秒，稍后请查看日志
+xray-core Restart signal sent successfully, Please check the log information to confirm whether xray restarted successfully	已向 xray-core 发送重启信号，请查看日志确认 xray 是否重启成功
+Autostart is controlled by the Docker restart policy (e.g. 'restart: unless-stopped' in docker-compose.yml).	开机自启由 Docker 重启策略控制（如 docker-compose.yml 中的 'restart: unless-stopped'）。
+There is no service to enable inside the container.	容器内没有可启用的服务。
+x-ui Set to boot automatically on startup successfully	x-ui 已成功设置为开机自启
+x-ui Failed to set Autostart	设置开机自启失败
+Set 'restart: no' for the container on the host to disable autostart.	如需关闭自启，请在宿主机上将容器设为 'restart: no'。
+x-ui Autostart Cancelled successfully	x-ui 开机自启已成功取消
+x-ui Failed to cancel autostart	取消开机自启失败
+${green}\t1.${plain} Debug Log	${green}\t1.${plain} 调试日志
+${green}\t0.${plain} Back to Main Menu	${green}\t0.${plain} 返回主菜单
+Choose an option: 	请选择选项：
+${red}Invalid option. Please select a valid number.${plain}\n	${red}选项无效，请输入有效数字。${plain}\n
+${green}\t2.${plain} Clear All logs	${green}\t2.${plain} 清空所有日志
+${green}\t1.${plain} Enable BBR	${green}\t1.${plain} 开启 BBR
+${green}\t2.${plain} Disable BBR	${green}\t2.${plain} 关闭 BBR
+${yellow}BBR is not currently enabled.${plain}	${yellow}当前未开启 BBR。${plain}
+${green}BBR has been replaced with CUBIC successfully.${plain}	${green}BBR 已成功切换为 CUBIC。${plain}
+${red}Failed to replace BBR with CUBIC. Please check your system configuration.${plain}	${red}切换 BBR 为 CUBIC 失败，请检查系统配置。${plain}
+${green}BBR has been enabled successfully.${plain}	${green}BBR 开启成功。${plain}
+${red}Failed to enable BBR. Please check your system configuration.${plain}	${red}开启 BBR 失败，请检查系统配置。${plain}
+Upgrade script succeeded, Please rerun the script	脚本升级成功，请重新运行本脚本
+Failed to download script, Please check whether the machine can connect Github	下载脚本失败，请检查本机能否访问 GitHub
+Panel installed, Please do not reinstall	面板已安装，请勿重复安装
+Please install the panel first	请先安装面板
+${green}\t1.${plain} ${green}Install${plain} Firewall	${green}\t1.${plain} 安装防火墙
+${green}\t3.${plain} ${green}Open${plain} Ports	${green}\t3.${plain} 放行端口
+${green}\t4.${plain} ${red}Delete${plain} Ports from List	${green}\t4.${plain} 从列表删除端口
+${green}\t5.${plain} ${green}Enable${plain} Firewall	${green}\t5.${plain} 启用防火墙
+${green}\t6.${plain} ${red}Disable${plain} Firewall	${green}\t6.${plain} 停用防火墙
+${green}\t7.${plain} Firewall Status	${green}\t7.${plain} 防火墙状态
+ufw firewall is not installed. Installing now...	ufw 防火墙未安装，正在安装……
+ufw firewall is already installed	ufw 防火墙已安装
+Firewall is already active	防火墙已启用
+Activating firewall...	正在启用防火墙……
+Opened the specified ports:	已放行以下端口：
+Current UFW rules:	当前 UFW 规则：
+Do you want to delete rules by:	请选择删除规则的方式：
+1) Rule numbers	1) 规则编号
+2) Ports	2) 端口
+Enter your choice (1 or 2): 	请输入选项（1 或 2）：
+Selected rules have been deleted.	所选规则已删除。
+Deleted the specified ports:	已删除以下端口：
+${red}Error:${plain} Invalid choice. Please enter 1 or 2.	${red}错误：${plain} 选项无效，请输入 1 或 2。
+${red}${dat}.dat: download failed${plain}	${red}${dat}.dat：下载失败${plain}
+${dat}.dat: already up to date	${dat}.dat：已是最新
+${red}${dat}.dat: downloaded file is empty${plain}	${red}${dat}.dat：下载文件为空${plain}
+${red}${dat}.dat: failed to install${plain}	${red}${dat}.dat：安装失败${plain}
+${green}${dat}.dat: updated${plain}	${green}${dat}.dat：已更新${plain}
+${red}Some ${name} could not be updated. Check the errors above.${plain}	${red}部分 ${name} 更新失败，请查看上方错误。${plain}
+${green}\t4.${plain} All	${green}\t4.${plain} 全部
+acme.sh is already installed.	acme.sh 已安装。
+Installing acme.sh...	正在安装 acme.sh……
+Installation of acme.sh failed.	acme.sh 安装失败。
+Installation of acme.sh succeeded.	acme.sh 安装成功。
+${green}\t1.${plain} Get SSL (Domain)	${green}\t1.${plain} 申请 SSL（域名）
+${green}\t3.${plain} Force Renew	${green}\t3.${plain} 强制续期
+${green}\t4.${plain} Show Existing Domains	${green}\t4.${plain} 查看已有域名
+${green}\t5.${plain} Set Cert paths for the panel	${green}\t5.${plain} 为面板设置证书路径
+No certificates found to revoke.	未找到可吊销的证书。
+Existing domains:	已有域名：
+Please enter a domain from the list to revoke and remove the certificate: 	请从列表中输入要吊销并删除证书的域名：
+Certificate revoked and removed for domain: ${domain}	已吊销并删除域名证书：${domain}
+Cleared panel certificate paths referencing ${domain}; restarting panel.	已清除引用 ${domain} 的面板证书路径，正在重启面板。
+Invalid domain entered.	输入的域名无效。
+No certificates found to renew.	未找到可续期的证书。
+Please enter a domain from the list to renew the SSL certificate: 	请从列表中输入要续期 SSL 证书的域名：
+Certificate forcefully renewed for domain: $domain	已强制续期域名证书：$domain
+No certificates found under /root/cert.	/root/cert 下未找到证书。
+Existing domains and their paths:	已有域名及其路径：
+Domain: ${domain}	域名：${domain}
+\tCertificate Path: ${cert_path}	\t证书路径：${cert_path}
+\tPrivate Key Path: ${key_path}	\t私钥路径：${key_path}
+Domain: ${domain} - Certificate or Key missing.	域名：${domain} - 证书或私钥缺失。
+Panel certificate (custom path): ${panel_cert}	面板证书（自定义路径）：${panel_cert}
+${green}\t1.${plain} Use a certificate from /root/cert	${green}\t1.${plain} 使用 /root/cert 下的证书
+${green}\t2.${plain} Enter custom certificate file paths (e.g. certbot, /etc/letsencrypt/...)	${green}\t2.${plain} 输入自定义证书文件路径（如 certbot、/etc/letsencrypt/...）
+Certificate file path (fullchain): 	证书文件路径（fullchain）：
+Private key file path: 	私钥文件路径：
+Panel certificate paths set:	面板证书路径已设置：
+  - Certificate File: $webCertFile	  - 证书文件：$webCertFile
+  - Private Key File: $webKeyFile	  - 私钥文件：$webKeyFile
+Certificate or private key file not found.	未找到证书或私钥文件。
+No certificates found.	未找到证书。
+Available domains:	可用域名：
+Please choose a domain to set the panel paths: 	请选择要为其设置面板路径的域名：
+Panel paths set for domain: $domain	已为域名设置面板路径：$domain
+Registered acme.sh auto-renewal hook for ${domain}.	已为 ${domain} 注册 acme.sh 自动续期钩子。
+Certificate or private key not found for domain: $domain.	未找到域名 $domain 的证书或私钥。
+${yellow}Certificate valid for ~6 days, auto-renews via acme.sh cron job.${plain}	${yellow}证书有效期约 6 天，通过 acme.sh 定时任务自动续期。${plain}
+${yellow}Port 80 must be open and accessible from the internet.${plain}	${yellow}必须开放 80 端口且可从公网访问。${plain}
+Starting automatic SSL certificate generation for server IP...	正在为服务器 IP 自动生成 SSL 证书……
+Using Let's Encrypt shortlived profile (~6 days validity, auto-renews)	使用 Let's Encrypt 短有效期配置（有效期约 6 天，自动续期）
+Server IP detected: ${server_ip}	检测到服务器 IP：${server_ip}
+Issuing certificate for server IP: ${server_ip}	正在为服务器 IP 签发证书：${server_ip}
+Do you have an IPv6 address to include? (leave empty to skip): 	是否有需要一并包含的 IPv6 地址？（留空跳过）：
+acme.sh not found, installing...	未找到 acme.sh，正在安装……
+Failed to install acme.sh	acme.sh 安装失败
+Unsupported OS for automatic socat installation	当前系统不支持自动安装 socat
+Including IPv6 address: ${ipv6_addr}	包含 IPv6 地址：${ipv6_addr}
+Port to use for ACME HTTP-01 listener (default 80): 	ACME HTTP-01 监听所用端口（默认 80）：
+Invalid port provided. Falling back to 80.	端口无效，回退到 80。
+Using port ${WebPort} to issue certificate for IP: ${server_ip}	使用端口 ${WebPort} 为 IP 签发证书：${server_ip}
+Reminder: Let's Encrypt still reaches port 80; forward external port 80 to ${WebPort} for validation.	提示：Let's Encrypt 仍会访问 80 端口；请将外部 80 端口转发到 ${WebPort} 以供校验。
+Port ${WebPort} is currently in use.	端口 ${WebPort} 正被占用。
+Enter another port for acme.sh standalone listener (leave empty to abort): 	请输入 acme.sh 独立监听的其他端口（留空放弃）：
+Port ${WebPort} is busy; cannot proceed with issuance.	端口 ${WebPort} 繁忙，无法继续签发。
+Invalid port provided.	端口无效。
+Port ${WebPort} is free and ready for standalone validation.	端口 ${WebPort} 空闲，可用于独立校验。
+Failed to issue certificate for IP: ${server_ip}	为 IP 签发证书失败：${server_ip}
+Make sure port ${WebPort} is open and the server is accessible from the internet	请确保端口 ${WebPort} 已开放且服务器可从公网访问
+Certificate issued successfully for IP: ${server_ip}	已为 IP 成功签发证书：${server_ip}
+Certificate files not found after installation	安装后未找到证书文件
+Certificate files installed successfully	证书文件安装成功
+Would you like to set this certificate for the panel? (y/n): 	是否将此证书用于面板？(y/n)：
+Panel paths set for IP: $server_ip	已为 IP 设置面板路径：$server_ip
+  - Validity: ~6 days (auto-renews via acme.sh cron)	  - 有效期：约 6 天（通过 acme.sh 定时任务自动续期）
+Panel will restart to apply SSL certificate...	将重启面板以应用 SSL 证书……
+Error: Certificate or private key file not found for IP: $server_ip.	错误：未找到 IP $server_ip 的证书或私钥文件。
+Skipping panel path setting.	跳过面板路径设置。
+acme.sh could not be found. we will install it	未找到 acme.sh，即将安装
+install acme failed, please check logs	安装 acme 失败，请查看日志
+install socat failed, please check logs	安装 socat 失败，请查看日志
+install socat succeed...	socat 安装成功……
+Please enter your domain name: 	请输入域名：
+Domain name cannot be empty. Please try again.	域名不能为空，请重试。
+Invalid domain format: ${domain}. Please enter a valid domain name.	域名格式无效：${domain}，请输入有效域名。
+Your domain is: ${domain}, checking it...	您的域名：${domain}，正在检测……
+Existing certificate found for ${domain}, will reuse it.	已找到 ${domain} 的现有证书，将复用。
+Found incomplete acme.sh state for ${domain} (no valid certificate files); cleaning it up and re-issuing.	发现 ${domain} 的 acme.sh 状态不完整（无有效证书文件），将清理后重新签发。
+Your domain is ready for issuing certificates now...	您的域名已就绪，可签发证书……
+Please choose which port to use (default is 80): 	请选择所用端口（默认 80）：
+Your input ${WebPort} is invalid, will use default port 80.	输入 ${WebPort} 无效，将使用默认端口 80。
+Will use port: ${WebPort} to issue certificates. Please make sure this port is open.	将使用端口 ${WebPort} 签发证书，请确保该端口已开放。
+Issuing certificate failed, please check logs.	签发证书失败，请查看日志。
+Issuing certificate succeeded, installing certificates...	签发成功，正在安装证书……
+Using existing certificate, installing certificates...	使用现有证书，正在安装……
+Default --reloadcmd for ACME is: ${yellow}x-ui restart	ACME 默认 --reloadcmd 为：${yellow}x-ui restart
+This command will run on every certificate issue and renew.	每次签发和续期证书时都会运行此命令。
+Would you like to modify --reloadcmd for ACME? (y/n): 	是否修改 ACME 的 --reloadcmd？(y/n)：
+\n${green}\t1.${plain} Preset: systemctl reload nginx ; x-ui restart	\n${green}\t1.${plain} 预设：systemctl reload nginx ; x-ui restart
+${green}\t2.${plain} Input your own command	${green}\t2.${plain} 输入自定义命令
+${green}\t0.${plain} Keep default reloadcmd	${green}\t0.${plain} 保留默认 reloadcmd
+Reloadcmd is: systemctl reload nginx ; x-ui restart	Reloadcmd：systemctl reload nginx ; x-ui restart
+It's recommended to put x-ui restart at the end, so it won't raise an error if other services fails	建议把 x-ui restart 放在末尾，以免其他服务失败时报错
+Your reloadcmd is: ${reloadCmd}	您的 reloadcmd：${reloadCmd}
+Keep default reloadcmd	保留默认 reloadcmd
+Installing certificate succeeded, enabling auto renew...	证书安装成功，正在启用自动续期……
+Installing certificate failed, exiting.	证书安装失败，退出。
+Auto renew failed, certificate details:	自动续期失败，证书详情：
+Auto renew succeeded, certificate details:	自动续期成功，证书详情：
+Error: Certificate or private key file not found for domain: $domain.	错误：未找到域名 $domain 的证书或私钥文件。
+****** Instructions for Use ******	****** 使用说明 ******
+Follow the steps below to complete the process:	请按以下步骤完成：
+1. A Cloudflare API Token (recommended, scoped to Zone:DNS:Edit) or the Global API Key + registered email.	1. Cloudflare API Token（推荐，权限范围 Zone:DNS:Edit），或全局 API Key + 注册邮箱。
+2. The Domain Name.	2. 域名。
+3. Once the certificate is issued, you will be prompted to set the certificate for the panel (optional).	3. 证书签发后，将提示您为面板设置证书（可选）。
+4. The script also supports automatic renewal of the SSL certificate after installation.	4. 安装后脚本同样支持 SSL 证书自动续期。
+acme.sh could not be found. We will install it.	未找到 acme.sh，即将安装。
+Install acme failed, please check logs.	安装 acme 失败，请查看日志。
+Please set a domain name:	请设置域名：
+Input your domain here: 	在此输入域名：
+Your domain name is set to: ${CF_Domain}	您的域名已设为：${CF_Domain}
+Please set the Global API Key:	请设置全局 API Key：
+Input your key here: 	在此输入 Key：
+Please set up the registered email:	请设置注册邮箱：
+Input your email here: 	在此输入邮箱：
+Please set the API Token:	请设置 API Token：
+Input your token here: 	在此输入 Token：
+Default CA, Let'sEncrypt fail, script exiting...	默认 CA（Let's Encrypt）失败，脚本退出……
+Certificate issuance failed, script exiting...	证书签发失败，脚本退出……
+Certificate issued successfully, Installing...	证书签发成功，正在安装……
+Failed to create directory: ${certPath}	创建目录失败：${certPath}
+Certificate installation failed, script exiting...	证书安装失败，脚本退出……
+Certificate installed successfully, Turning on automatic updates...	证书安装成功，正在开启自动更新……
+Auto update setup failed, script exiting...	自动更新设置失败，脚本退出……
+The certificate is installed and auto-renewal is turned on. Specific information is as follows:	证书已安装并开启自动续期，具体信息如下：
+Error: Certificate or private key file not found for domain: $CF_Domain.	错误：未找到域名 $CF_Domain 的证书或私钥文件。
+Installing Speedtest using snap...	正在通过 snap 安装 Speedtest……
+Error: Package manager not found. You may need to install Speedtest manually.	错误：未找到包管理器，可能需要手动安装 Speedtest。
+Installing Speedtest using $pkg_manager...	正在通过 $pkg_manager 安装 Speedtest……
+\n${green}\t1.${plain} Install Fail2ban and configure IP Limit	\n${green}\t1.${plain} 安装 Fail2ban 并配置 IP 限制
+${green}\t2.${plain} Change Ban Duration	${green}\t2.${plain} 修改封禁时长
+${green}\t3.${plain} Unban Everyone	${green}\t3.${plain} 解封所有人
+${green}\t4.${plain} Ban Logs	${green}\t4.${plain} 封禁日志
+${green}\t5.${plain} Ban an IP Address	${green}\t5.${plain} 封禁 IP 地址
+${green}\t6.${plain} Unban an IP Address	${green}\t6.${plain} 解封 IP 地址
+${green}\t7.${plain} Real-Time Logs	${green}\t7.${plain} 实时日志
+${green}\t8.${plain} Service Status	${green}\t8.${plain} 服务状态
+${green}\t9.${plain} Service Restart	${green}\t9.${plain} 重启服务
+${green}\t10.${plain} Uninstall Fail2ban and IP Limit	${green}\t10.${plain} 卸载 Fail2ban 与 IP 限制
+IP Limit bans apply host-wide and can interrupt other clients behind a shared relay.	IP 限制封禁作用于整台主机，可能影响共享转发后的其他客户端。
+Enable IP Limit before changing its ban duration.	修改封禁时长前请先启用 IP 限制。
+${yellow}Cancelled.${plain}	${yellow}已取消。${plain}
+Enter the IP address you want to ban: 	请输入要封禁的 IP 地址：
+${red}Invalid IP address format! Please try again.${plain}	${red}IP 地址格式无效，请重试。${plain}
+Enter the IP address you want to unban: 	请输入要解封的 IP 地址：
+IP Limit enforcement is opted out.	已停用 IP 限制。
+${yellow}firewalld was pulled in by fail2ban and has been disabled so it does not block your ports after a reboot.${plain}	${yellow}fail2ban 附带安装了 firewalld，已将其停用，避免重启后拦截您的端口。${plain}
+${red}Unsupported operating system. Please check the script and install the necessary packages manually.${plain}\n	${red}不支持的操作系统，请检查脚本并手动安装所需软件包。${plain}\n
+Could not save the IP Limit preference.	无法保存 IP 限制偏好设置。
+IP Limit setup did not finish.	IP 限制配置未完成。
+${green}\t1.${plain} Only remove IP Limit configurations	${green}\t1.${plain} 仅移除 IP 限制配置
+${green}\t2.${plain} Uninstall Fail2ban and IP Limit	${green}\t2.${plain} 卸载 Fail2ban 与 IP 限制
+Choose an option (a running panel will restart to apply the change): 	请选择选项（运行中的面板将重启以应用更改）：
+IP Limit removal did not finish.	IP 限制移除未完成。
+${yellow}Ban log file is empty${plain}	${yellow}封禁日志文件为空${plain}
+\n${green}Current jail status:${plain}	\n${green}当前 jail 状态：${plain}
+IP Limit bans need iptables and ip6tables, which could not be installed.	IP 限制需要 iptables 与 ip6tables，但未能安装。
+${green}Panel is secure with SSL.${plain}	${green}面板已通过 SSL 保障安全。${plain}
+Please obtain a certificate or set up SSH port forwarding.	请申请证书或配置 SSH 端口转发。
+\n${green}Current SSH Port Forwarding Configuration:${plain}	\n${green}当前 SSH 端口转发配置：${plain}
+Standard SSH command:	标准 SSH 命令：
+\nIf using SSH key:	\n如使用 SSH 密钥：
+\nChoose an option:	\n请选择选项：
+1. Use default IP (127.0.0.1)	1. 使用默认 IP（127.0.0.1）
+2. Set a custom IP	2. 自定义 IP
+Select an option (1 or 2): 	请选择选项（1 或 2）：
+\n${green}SSH Port Forwarding Configuration:${plain}	\n${green}SSH 端口转发配置：${plain}
+PostgreSQL does not appear to be installed on this system.	本系统似乎未安装 PostgreSQL。
+PostgreSQL stop signal sent.	已发送 PostgreSQL 停止信号。
+PostgreSQL set to start automatically on boot.	PostgreSQL 已设置为开机自启。
+Failed to enable PostgreSQL autostart.	启用 PostgreSQL 开机自启失败。
+No PostgreSQL log found.	未找到 PostgreSQL 日志。
+PostgreSQL is not installed. Use option 1 (Install PostgreSQL) in this menu first.	PostgreSQL 未安装，请先使用本菜单第 1 项（安装 PostgreSQL）。
+${yellow}This panel was using PostgreSQL.${plain}	${yellow}该面板此前使用 PostgreSQL。${plain}
+${red}WARNING:${plain} purging removes the PostgreSQL server and ${red}ALL${plain} of its databases on	${red}警告：${plain} 彻底清除将删除 PostgreSQL 服务器及其 ${red}全部${plain} 数据库，位于
+Left PostgreSQL installed; its data was not removed.	保留了 PostgreSQL，其数据未被删除。
+Unsupported distro for automatic PostgreSQL purge: ${release}. Remove it manually.	不支持自动清除 PostgreSQL 的发行版：${release}，请手动移除。
+PostgreSQL has been purged.	PostgreSQL 已被彻底清除。
+${yellow}PostgreSQL ${PG_TARGET_MAJOR} is not available for this system; installing the distribution's PostgreSQL instead.${plain}	${yellow}本系统不提供 PostgreSQL ${PG_TARGET_MAJOR}，将改用发行版自带的 PostgreSQL。${plain}
+${yellow}Installing PostgreSQL client tools (pg_dump/pg_restore)...${plain}	${yellow}正在安装 PostgreSQL 客户端工具（pg_dump/pg_restore）……${plain}
+Invalid PostgreSQL major version '${want}' (expected a number like 17).	PostgreSQL 主版本号无效：'${want}'（应为类似 17 的数字）。
+PostgreSQL client tools are already installed (version ${have}).	PostgreSQL 客户端工具已安装（版本 ${have}）。
+Installed PostgreSQL client tools are version ${have}; version ${want} or newer is required.	已装客户端工具版本 ${have}，需要 ${want} 或更高版本。
+Note: packages installed inside the container are lost when the container is recreated.	注意：容器内安装的软件包会在容器重建时丢失。
+postgresql-client-${want} is not in the distribution repositories; adding the official PostgreSQL apt repository...	发行版仓库中无 postgresql-client-${want}，正在添加 PostgreSQL 官方 apt 仓库……
+Could not determine the Enterprise Linux release; install the PostgreSQL ${want} client tools manually.	无法判断 Enterprise Linux 发行版本，请手动安装 PostgreSQL ${want} 客户端工具。
+postgresql${want} is not in the enabled repositories; adding the official PostgreSQL yum repository...	已启用仓库中无 postgresql${want}，正在添加 PostgreSQL 官方 yum 仓库……
+Unsupported OS '${release}'; install the PostgreSQL client tools manually.	不支持的系统 '${release}'，请手动安装 PostgreSQL 客户端工具。
+pg_dump/pg_restore are still unavailable after installation.	安装后 pg_dump/pg_restore 仍不可用。
+PostgreSQL client tools are version ${have} after installation but ${want} or newer is required; install them manually.	安装后客户端工具版本为 ${have}，需要 ${want} 或更高版本，请手动安装。
+PostgreSQL client tools are ready (version ${have}).	PostgreSQL 客户端工具就绪（版本 ${have}）。
+PostgreSQL already appears to be installed on this system.	本系统似乎已安装 PostgreSQL。
+Installing PostgreSQL server and creating a dedicated user/database...	正在安装 PostgreSQL 服务器并创建专用用户/数据库……
+PostgreSQL installation failed.	PostgreSQL 安装失败。
+PostgreSQL is installed and ready.	PostgreSQL 已安装就绪。
+${green}Connection DSN:${plain} ${dsn}	${green}连接 DSN：${plain} ${dsn}
+${yellow}Use option 2 to migrate your SQLite data and switch the panel to PostgreSQL.${plain}	${yellow}使用第 2 项可迁移 SQLite 数据并将面板切换到 PostgreSQL。${plain}
+x-ui is not installed.	x-ui 未安装。
+${yellow}then switches the panel to PostgreSQL and restarts it.${plain}	${yellow}随后将面板切换到 PostgreSQL 并重启。${plain}
+${red}Any existing panel tables in the destination will be cleared and overwritten.${plain}	${red}目标库中已有的面板数据表将被清除并覆盖。${plain}
+A PostgreSQL database was created in this session:	本次会话已创建一个 PostgreSQL 数据库：
+${green}\t1.${plain} Install PostgreSQL locally and create a dedicated user/db (recommended)	${green}\t1.${plain} 本地安装 PostgreSQL 并创建专用用户/数据库（推荐）
+${green}\t2.${plain} Use an existing PostgreSQL server (enter DSN)	${green}\t2.${plain} 使用已有 PostgreSQL 服务器（输入 DSN）
+Choose [1]: 	请选择 [1]：
+Enter PostgreSQL DSN (postgres://user:pass@host:port/dbname?sslmode=disable): 	请输入 PostgreSQL DSN（postgres://user:pass@host:port/dbname?sslmode=disable）：
+Installing PostgreSQL locally (this may take a moment)...	正在本地安装 PostgreSQL（可能需要片刻）……
+PostgreSQL installation failed. Aborting migration.	PostgreSQL 安装失败，中止迁移。
+Stopping panel to take a consistent snapshot...	正在停止面板以获取一致性快照……
+Migrating data into PostgreSQL...	正在将数据迁移到 PostgreSQL……
+Migration failed. The panel was NOT switched to PostgreSQL.	迁移失败，面板未切换到 PostgreSQL。
+Wrote database settings to $(xui_env_file_path) (XUI_DB_TYPE=postgres).	数据库设置已写入 $(xui_env_file_path)（XUI_DB_TYPE=postgres）。
+Restarting panel on PostgreSQL...	正在 PostgreSQL 上重启面板……
+Migration complete. The panel is now running on PostgreSQL.	迁移完成，面板已在 PostgreSQL 上运行。
+Panel did not come up. Check logs (main menu option 17). Your SQLite data is left intact.	面板未能启动，请查看日志（主菜单第 17 项）。您的 SQLite 数据未受影响。
+${green}\t4.${plain} ${green}Start${plain} PostgreSQL	${green}\t4.${plain} 启动 PostgreSQL
+${green}\t5.${plain} ${red}Stop${plain} PostgreSQL	${green}\t5.${plain} 停止 PostgreSQL
+${green}\t6.${plain} Restart PostgreSQL	${green}\t6.${plain} 重启 PostgreSQL
+${green}\t7.${plain} ${green}Enable${plain} Autostart on boot	${green}\t7.${plain} 启用开机自启
+${green}\t8.${plain} View PostgreSQL Log	${green}\t8.${plain} 查看 PostgreSQL 日志
+${green}\t9.${plain} Convert SQLite ${green}.db <-> .dump${plain}	${green}\t9.${plain} SQLite ${green}.db <-> .dump${plain} 转换
+${green}\t10.${plain} Install/Upgrade client tools (pg_dump/pg_restore)	${green}\t10.${plain} 安装/升级客户端工具（pg_dump/pg_restore）
+Required PostgreSQL major version (empty = any): 	所需 PostgreSQL 主版本号（留空 = 任意）：
+x-ui binary not found at ${bin}. Is the panel installed?	未在 ${bin} 找到 x-ui 二进制文件，面板是否已安装？
+This x-ui build does not support .db <-> .dump conversion yet.	当前 x-ui 版本尚不支持 .db <-> .dump 转换。
+Update the panel first (x-ui update) to a version with 'migrate-db --dump/--restore'.	请先更新面板（x-ui update）到支持 'migrate-db --dump/--restore' 的版本。
+Input file not found: ${input}	未找到输入文件：${input}
+Dumping SQLite database to SQL text:	正在将 SQLite 数据库导出为 SQL 文本：
+Done. Wrote ${output}.	完成，已写入 ${output}。
+Dump failed.	导出失败。
+Refusing to restore into the live database (${default_db}) while x-ui is running.	x-ui 正在运行，拒绝恢复到运行中的数据库（${default_db}）。
+Stop the panel first (x-ui stop) or choose a different output path.	请先停止面板（x-ui stop），或选择其他输出路径。
+Rebuilding SQLite database from SQL text:	正在从 SQL 文本重建 SQLite 数据库：
+Done. Created ${output}.	完成，已创建 ${output}。
+Restore failed.	恢复失败。
+Convert between a SQLite ${green}.db${plain} and a portable ${green}.dump${plain} (direction auto-detected).	在 SQLite ${green}.db${plain} 与便携 ${green}.dump${plain} 之间转换（方向自动识别）。
+Output file (leave empty to auto-name next to input): 	输出文件（留空则在输入文件旁自动命名）：
+Please enter your selection [0-28]: 	请输入所选序号 [0-28]：
+Please enter the correct number [0-28]	请输入正确的数字 [0-28]
+Cancelled	已取消
+Panel paths set for domain: $CF_Domain	已为域名设置面板路径：$CF_Domain
+${green}0.${plain} Back to Main Menu	${green}0.${plain} 返回主菜单
+\nNo listenIP configured. Choose an option:	\n未配置监听 IP，请选择选项：
+The listen IP was not cleared.	监听 IP 未能清除。
+${yellow}The certificate also covers:${plain}	${yellow}证书还包含：${plain}

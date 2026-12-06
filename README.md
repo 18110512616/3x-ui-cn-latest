@@ -40,6 +40,8 @@ XUI_NONINTERACTIVE=1 XUI_PANEL_PORT=2053 XUI_DB_TYPE=sqlite bash install-cn.sh
 | `install-x-ui-cn.sh` | 固化安装脚本（由生成器产出，已汉化；全部资源单走本仓库 Release） |
 | `build/localize.py` | 生成器：读官方 `install.sh` + 词表，注入单源下载逻辑，产出 `install-x-ui-cn.sh` |
 | `build/cn-map.tsv` | 汉化词表（TAB 分隔，旧文 → 中文；按长度降序替换） |
+| `build/localize-cli.py` | CLI 生成器：读官方 `x-ui.sh`，复用通用词表 + CLI 专属词表，产出汉化版 `x-ui.sh` |
+| `build/cli-map.tsv` | CLI 命令行菜单专属汉化词表（TAB 分隔） |
 | `build/entry-template.sh` | 入口脚本模板 |
 
 ## 版本说明
@@ -57,7 +59,7 @@ XUI_NONINTERACTIVE=1 XUI_PANEL_PORT=2053 XUI_DB_TYPE=sqlite bash install-cn.sh
 
 - 面板本身支持简体中文：登录页右下角切换语言，或 面板设置 → 常规 → 语言 → 简体中文
 - 新版本不再使用默认 `admin/admin`，首个面板账号密码为随机生成，会打印在安装日志里
-- 命令行管理仍用 `x-ui`（该菜单为官方英文版，未汉化）
+- 命令行管理 `x-ui` 的主菜单、各子菜单与提示文案已一并汉化；命令、路径、包名、DSN、系统配置项等保持官方原样
 
 ## 免责声明
 
